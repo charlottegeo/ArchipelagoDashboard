@@ -1,0 +1,165 @@
+<UserControl x:Class="ArchipelagoDashboard.Controls.SlotPanel"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:models="clr-namespace:ArchipelagoDashboard.Models"
+             xmlns:vm="clr-namespace:ArchipelagoDashboard.ViewModels"
+             mc:Ignorable="d"
+             d:DesignHeight="520"
+             d:DesignWidth="360"
+             MaxWidth="440"
+             Margin="6">
+    <materialDesign:Card Padding="12"
+                       materialDesign:ElevationAssist.Elevation="Dp3"
+                       Background="{DynamicResource MaterialDesignPaper}">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+                <TextBlock Text="{Binding HeaderText}"
+                           Style="{StaticResource MaterialDesignHeadline6TextBlock}"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Launch"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,0,0,4" />
+                <TextBox Text="{Binding LaunchTarget, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Path to .exe / .lnk, or URL (https://, steam://)"
+                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                         LostFocus="LaunchTarget_LostFocus"
+                         Margin="0,0,0,6" />
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,4">
+                    <Button Content="Browse…"
+                            Command="{Binding BrowseLaunchCommand}"
+                            Style="{StaticResource MaterialDesignOutlinedButton}" />
+                    <Button Content="Launch"
+                            Command="{Binding LaunchCommand}"
+                            Style="{StaticResource MaterialDesignRaisedButton}"
+                            Margin="8,0,0,0" />
+                </StackPanel>
+                <TextBlock Text="{Binding HintPointsDisplay}"
+                           FontSize="13"
+                           Opacity="0.9"
+                           TextWrapping="Wrap"
+                           Margin="0,0,0,12" />
+
+                <TextBlock Text="Chat / server commands"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,0,0,4" />
+                <TextBox Text="{Binding ChatCommandText, UpdateSourceTrigger=PropertyChanged}"
+                         materialDesign:HintAssist.Hint="Message, !hint, !release, /help, …"
+                         Style="{StaticResource Archipelago.Data.TextBox}"
+                         Margin="0,0,0,4" />
+                <Button Content="Send to server"
+                        Command="{Binding SendChatCommand}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Margin="0,0,0,12" />
+
+                <TextBlock Text="Heuristic BK"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,0,0,2" />
+                <TextBlock Text="{Binding HeuristicBkStatus}"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Foreground="#FFB74D"
+                           Margin="0,0,0,8" />
+
+                <TextBlock Text="Major progression"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,0,0,4" />
+                <ListBox ItemsSource="{Binding ProgressionInventory}"
+                         Style="{StaticResource Archipelago.Inventory.ListBox}"
+                         MaxHeight="120">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:InventoryRowViewModel}">
+                            <TextBlock Text="{Binding DisplayText}"
+                                       Foreground="{Binding Foreground}"
+                                       TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="Other items"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,8,0,4" />
+                <ListBox ItemsSource="{Binding OtherInventory}"
+                         Style="{StaticResource Archipelago.Inventory.ListBox}"
+                         MaxHeight="120">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate DataType="{x:Type vm:InventoryRowViewModel}">
+                            <TextBlock Text="{Binding DisplayText}"
+                                       Foreground="{Binding Foreground}"
+                                       TextWrapping="Wrap" />
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+
+                <TextBlock Text="Hint (!hint)"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,12,0,4" />
+                <ComboBox ItemsSource="{Binding HintSuggestions}"
+                          Text="{Binding HintText, UpdateSourceTrigger=PropertyChanged}"
+                          IsEditable="True"
+                          materialDesign:HintAssist.Hint="Item or location name"
+                          Style="{StaticResource Archipelago.Data.ComboBox}"
+                          Margin="0,0,0,4" />
+                <TextBlock Text="{Binding HintWarning}"
+                           Foreground="#FFB74D"
+                           TextWrapping="Wrap"
+                           FontSize="12"
+                           Margin="0,0,0,4" />
+                <Button Content="Send !hint"
+                        Command="{Binding SendHintCommand}"
+                        Style="{StaticResource MaterialDesignOutlinedButton}"
+                        Margin="0,0,0,12" />
+
+                <TextBlock Text="Goals"
+                           Style="{StaticResource MaterialDesignSubtitle1TextBlock}"
+                           Opacity="0.85"
+                           Margin="0,0,0,4" />
+                <ItemsControl ItemsSource="{Binding GoalLines}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="{x:Type models:SlotGoalLine}">
+                            <Grid Margin="0,2">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <CheckBox Grid.Column="0"
+                                          VerticalAlignment="Center"
+                                          Margin="0,0,8,0"
+                                          IsChecked="{Binding IsDone, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                          Checked="GoalLine_Changed"
+                                          Unchecked="GoalLine_Changed" />
+                                <TextBox Grid.Column="1"
+                                         Text="{Binding Text, Mode=TwoWay, UpdateSourceTrigger=LostFocus}"
+                                         LostFocus="GoalLine_LostFocus"
+                                         Style="{StaticResource MaterialDesignOutlinedTextBox}"
+                                         Margin="0,0,8,0" />
+                                <Button Grid.Column="2"
+                                        Content="Remove"
+                                        Style="{StaticResource MaterialDesignFlatButton}"
+                                        Foreground="#E57373"
+                                        Tag="{Binding}"
+                                        Click="RemoveGoal_Click" />
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Content="Add goal"
+                        Command="{Binding AddGoalCommand}"
+                        Style="{StaticResource MaterialDesignFlatButton}"
+                        HorizontalAlignment="Left"
+                        Margin="0,8,0,0" />
+            </StackPanel>
+        </ScrollViewer>
+    </materialDesign:Card>
+</UserControl>

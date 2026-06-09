@@ -1,0 +1,35 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Color x:Key="ArchipelagoChatSystemColor">#FFFFFFFF</Color>
+    <SolidColorBrush x:Key="ArchipelagoChatSystemBrush"
+                     Color="{StaticResource ArchipelagoChatSystemColor}" />
+
+    <Color x:Key="ArchipelagoPlayerNameColor">#FFFAFAD2</Color>
+    <SolidColorBrush x:Key="ArchipelagoPlayerNameBrush"
+                     Color="{StaticResource ArchipelagoPlayerNameColor}" />
+
+    <Color x:Key="ArchipelagoLocationColor">#FF00FA9A</Color>
+    <SolidColorBrush x:Key="ArchipelagoLocationBrush"
+                     Color="{StaticResource ArchipelagoLocationColor}" />
+
+    <Color x:Key="ArchipelagoItemFillerColor">#FF00EEEE</Color>
+    <SolidColorBrush x:Key="ArchipelagoItemFillerBrush"
+                     Color="{StaticResource ArchipelagoItemFillerColor}" />
+
+    <Color x:Key="ArchipelagoItemUsefulColor">#FFFA8072</Color>
+    <SolidColorBrush x:Key="ArchipelagoItemUsefulBrush"
+                     Color="{StaticResource ArchipelagoItemUsefulColor}" />
+
+    <Color x:Key="ArchipelagoItemMajorColor">#FFAF99EF</Color>
+    <SolidColorBrush x:Key="ArchipelagoItemMajorBrush"
+                     Color="{StaticResource ArchipelagoItemMajorColor}" />
+
+    <Color x:Key="ArchipelagoItemTrapColor">#FFFF4040</Color>
+    <SolidColorBrush x:Key="ArchipelagoItemTrapBrush"
+                     Color="{StaticResource ArchipelagoItemTrapColor}" />
+
+    <Color x:Key="ArchipelagoConsoleSurfaceColor">#FF1E1E1E</Color>
+    <SolidColorBrush x:Key="ArchipelagoConsoleSurfaceBrush"
+                     Color="{StaticResource ArchipelagoConsoleSurfaceColor}" />
+</ResourceDictionary>

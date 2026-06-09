@@ -1,0 +1,69 @@
+<Page x:Class="ArchipelagoDashboard.Views.DashboardView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:controls="clr-namespace:ArchipelagoDashboard.Controls"
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      Title="Dashboard"
+      Background="{DynamicResource MaterialDesignPaper}"
+      TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+      FontFamily="{StaticResource App.FontFamily.Ui}">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="220" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+            <Button Content="Back to hub"
+                    Style="{StaticResource MaterialDesignOutlinedButton}"
+                    Click="BackToHub_Click" />
+        </StackPanel>
+
+        <TextBlock x:Name="SessionContextText"
+                   Grid.Row="1"
+                   Margin="0,0,0,8"
+                   TextWrapping="Wrap"
+                   Opacity="0.9"
+                   Style="{StaticResource MaterialDesignBody2TextBlock}"
+                   Visibility="Collapsed" />
+
+        <Button x:Name="ConnectButton"
+                Grid.Row="2"
+                Content="Connect to AP"
+                Height="36"
+                Margin="0,0,0,10"
+                Style="{StaticResource MaterialDesignRaisedButton}"
+                Click="ConnectButton_Click" />
+
+        <ScrollViewer Grid.Row="3"
+                      VerticalScrollBarVisibility="Auto"
+                      HorizontalScrollBarVisibility="Disabled"
+                      Margin="0,0,0,10">
+            <ItemsControl ItemsSource="{Binding SlotPanels}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <controls:SlotPanel DataContext="{Binding}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <DockPanel Grid.Row="4" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Top"
+                       Text="Server console"
+                       Style="{StaticResource MaterialDesignCaptionTextBlock}"
+                       Opacity="0.75"
+                       Margin="0,0,0,4" />
+            <ListBox x:Name="ChatBox"
+                     Style="{StaticResource Archipelago.ServerConsole.ListBox}" />
+        </DockPanel>
+    </Grid>
+</Page>
